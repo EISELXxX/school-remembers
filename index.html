@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10100f"><meta name="description" content="Школа помнит — цифровой музей: архивные фотографии, учителя, директора и история школы.">
+<title>Школа помнит — внутри истории</title>
+
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="timeline.css"><link rel="stylesheet" href="museum.css"><link rel="stylesheet" href="history-wall.css"><link rel="stylesheet" href="directors.css"><link rel="stylesheet" href="legend.css"><script type="module" src="app.js"></script>
+</head>
+<body data-mode="home">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+<a class="brand" href="#home" aria-label="Школа помнит — главная"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>школа помнит<small>ЦИФРОВОЙ МУЗЕЙ</small></span></a>
+<nav class="primary-nav" aria-label="Основная навигация"><a href="#home" data-nav="home">Главная</a><a href="#history" data-nav="history">История школы</a><a href="#life" data-nav="life">Выпускники и школьная жизнь</a><a href="#directors" data-nav="directors">Директора</a><a href="#about" data-nav="about">О проекте</a></nav>
+<div class="header-tools"><span class="demo-pill"><i></i> Музей</span><button class="icon-button theme-toggle" data-action="theme" aria-label="Включить тёмную тему"></button><button class="icon-button mobile-menu" data-action="menu" aria-haspopup="dialog" aria-label="Разделы музея — открыть меню"></button></div>
+</header>
+<main id="main" tabindex="-1"></main>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><button class="icon-button dialog-close" data-action="close" aria-label="Закрыть окно"></button><div id="detail-content"></div></dialog>
+<div id="toast" class="toast" role="status"></div><div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+<noscript><p style="padding:40px">Для просмотра музея включите JavaScript в браузере.</p></noscript>
+</body></html>
