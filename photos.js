@@ -1,3 +1,4 @@
+import {escapeText as esc} from './html.js';
 import {displayCopies} from './photo-display-data.js';
 import {pressIntakePhotos} from './press-intake-photos.js';
 import {eventIntakePhotos} from './event-intake-photos.js';
@@ -446,7 +447,7 @@ export function imageTransform(p){return p.rotate===-90?`matrix(0 -1 1 0 0 ${p.w
 export function imageBox(p,crop=false){return crop&&p.crop?p.crop.join(' '):`0 0 ${Math.abs(p.rotate)===90?p.height:p.width} ${Math.abs(p.rotate)===90?p.width:p.height}`;}
 let imageSerial=0;
 export function displayPhoto(key){
- const copy=displayCopies[key];
+ const copy=Object.hasOwn(displayCopies,key) && displayCopies[key];
  if(!copy)return null;
  const [src,width,height]=copy;
  return {src,width,height,rotate:0};
@@ -455,17 +456,17 @@ function photoSvg(p,{crop=false,lazy=true,css='archive-image',label,decorative=f
  const clip='archive-clip-'+(++imageSerial);
  const viewBox=imageBox(p,crop);
  const [x,y,w,h]=viewBox.split(' ');
- const accessibility=decorative?'aria-hidden="true"':`role="img" aria-label="${label}"`;
- return `<svg class="${css}" viewBox="${viewBox}" ${accessibility} xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${clip}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${clip})"><image ${lazy?'data-href':'href'}="${p.src}" width="${p.width}" height="${p.height}" transform="${imageTransform(p)}"/></g></svg>`;
+ const accessibility=decorative?'aria-hidden="true"':`role="img" aria-label="${esc(label)}"`;
+ return `<svg class="${css}" viewBox="${viewBox}" ${accessibility} xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${clip}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${clip})"><image ${lazy?'data-href':'href'}="${esc(p.src)}" width="${p.width}" height="${p.height}" transform="${imageTransform(p)}"/></g></svg>`;
 }
 export function displayImage(key,options){
  const copy=displayPhoto(key);
  return copy?photoSvg(copy,options):'';
 }
 export function archiveImage(id,{crop=false,lazy=true,css='archive-image',original=false}={}){
- const p=photos[id];
+ const p=Object.hasOwn(photos,id) && photos[id];
  if(!p)return '';
  const copy=!original&&displayPhoto(crop&&p.crop?id+'-crop':id);
  return photoSvg(copy||p,{crop:!copy&&crop,lazy,css,label:p.label});
 }
-export function loadArchiveImages(root=document){const images=[...root.querySelectorAll('image[data-href]')];const reveal=e=>{e.setAttribute('href',e.dataset.href);delete e.dataset.href;};if(!('IntersectionObserver' in window)){images.forEach(reveal);return;}const observer=new IntersectionObserver(entries=>{for(const x of entries)if(x.isIntersecting){reveal(x.target);observer.unobserve(x.target);}}, {rootMargin:'500px'});images.forEach(e=>observer.observe(e));return observer;}
+export function loadArchiveImages(root=document){const images=[...root.querySelectorAll('image[data-href]')];const reveal=e=>{e.setAttribute('href',e.dataset.href);delete e.dataset.href;};if(typeof IntersectionObserver !== 'function'){images.forEach(reveal);return;}const observer=new IntersectionObserver(entries=>{for(const x of entries)if(x.isIntersecting){reveal(x.target);observer.unobserve(x.target);}}, {rootMargin:'500px'});images.forEach(e=>observer.observe(e));return observer;}

@@ -1,44 +1,79 @@
-# School Remembers
+<p align="center"><a href="https://school-remembers-david.pages.dev/"><img src="docs/images/banner.svg" alt="School Remembers · Pavlodar, Kazakhstan" width="100%"></a></p>
+<h1 align="center">School Remembers</h1>
+<p align="center"><strong>A school history museum and an open-source starter for educational communities</strong></p>
+<p align="center">
+  <a href="https://school-remembers-david.pages.dev/"><strong>Visit the museum</strong></a> ·
+  <a href="README.ru.md">По-русски</a> ·
+  <a href="SCHOOLS.md">Build a collection</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="NOTICE.md">MIT &amp; archive rights</a>
+</p>
 
-**A digital museum of my school in Pavlodar, Kazakhstan**
+Look closely at the **class of 1963** photograph. In the handwriting below it, someone recorded the name of the class teacher, Rosa Mikhailovna. Open the picture in [School life](https://school-remembers-david.pages.dev/#life) and choose **Увеличить оригинал** to read the album page for yourself.
 
-[Visit the museum ↗](https://school-remembers-david.pages.dev/)
+I’m [David Pak](https://github.com/EISELXxX). I started this museum at 17, in 11th grade at Shapyk Shokin School-Gymnasium in Pavlodar, Kazakhstan. I wanted graduates looking for a teacher and students researching a date to be able to check the same source I had in front of me at school.
 
-![The timeline wall in the school museum, with historical photographs and dates from 1938 to 2023](assets/archive-display/wall-overview.webp)
+<p align="center">
+  <a href="docs/images/entrance.jpg"><img src="docs/images/entrance.jpg" width="74%" alt="Entrance hall with floating photographs"></a>
+  <a href="docs/images/wall-mobile.jpg"><img src="docs/images/wall-mobile.jpg" width="21.4%" alt="Year selector on a phone"></a>
+</p>
 
-_The timeline wall at my school was the starting point for the online exhibit._
+The project placed **third in a regional competition**. The museum is open to the public. The school plans to use it when welcoming guests of honor and visiting delegations, and during school events.
 
-## Why I built it
+## A short tour
 
-I'm David, an 11th-grade student at Shapyk Shokin School-Gymnasium in Pavlodar. When I started working with our school archive, I wanted students and graduates to be able to find a photograph, learn who was in it, and read the original caption for themselves. I built **School Remembers** to make that possible online.
+The museum interface is in Russian, with some archive materials in Kazakh. These screenshots come from the live museum.
 
-I presented the museum at a regional competition and placed **third**.
-
-## What you can explore
-
-| Exhibit | What you'll find |
+| Stop | What to look for |
 | --- | --- |
-| School History | An interactive version of the museum's timeline wall. Select a year to see the relevant photo and source notes. |
-| Alumni and School Life | 91 stories about students, teachers, school events, and newspaper articles, with search and filters by topic and decade. |
-| School Directors | Ten school leaders across five eras, with biographies, archive references, and six clearly labeled AI video reconstructions. |
-| Akhat Zhaksybayev | A dedicated exhibit about a writer and graduate of the school, with photographs and documentary footage. |
+| [History wall](https://school-remembers-david.pages.dev/#history) | Pick one of nine markers from 1938 to 2023. Compare the date on the wall with the date in the event note. |
+| [Alumni and school life](https://school-remembers-david.pages.dev/#life) | Search 91 stories by name or year. Filter by topic or decade. Records with uncertain dates have their own section. |
+| [Directors](https://school-remembers-david.pages.dev/#directors) | Explore ten biographies across five eras. Six videos are labeled as AI reconstructions of appearance, voice and speech. |
+| [Akhat Zhaksybayev](https://school-remembers-david.pages.dev/zhaksybaev) | Visit the writer’s classroom through photographs and two documentary videos. |
 
-The photo of the **class of 1963** shows how the museum works. The handwritten caption names the class teacher, Rosa Mikhailovna. You can open the original album page and zoom in to read it yourself. Where archive sources disagree about dates, the exhibit marks the uncertainty.
+<p align="center">
+  <a href="docs/images/life-main.jpg"><img src="docs/images/life-main.jpg" width="54%" alt="Class of 1963 in the search results"></a>
+  <a href="docs/images/portraits.jpg"><img src="docs/images/portraits.jpg" width="41.75%" alt="Directors across five eras"></a>
+</p>
 
-## My role and the tools I used
+## Engineering decisions
 
-I collected and sorted the archive material, checked captions and dates against the sources, planned the exhibits, and decided how visitors would move through them. I used **ChatGPT Work** to help build the site and iterated on the layout and features by testing the results myself.
+| Question | Implementation |
+| --- | --- |
+| What if two sources give different dates? | The [wall records](history-wall-data.js) keep marker dates, descriptions, crops and references separate. The booklet and the wall disagree about the school’s move. Both accounts remain visible. |
+| Can readers check a caption without downloading every scan? | The [photo registry](photos.js) connects WebP previews to originals. The [viewer](source.js) zooms and rotates without altering a scan. |
+| What if someone changes rooms while a module is loading? | The [router](app.js) imports the timeline, wall and gallery on demand. A late response cannot overwrite a visitor’s latest choice. |
+| Can another school use the same search? | The [collection functions](starter/collection.js) work with both our timeline and an independent JSON example. |
 
-I used **Grok** for the video reconstructions and **ElevenLabs** for voice generation. The site labels the reconstructed appearance, voice, and speech so visitors can distinguish them from archival photos and documentary footage.
+HTML, CSS and native JavaScript modules run in the browser. Cloudflare Pages hosts the museum. Visitors need no database, build step or API keys. [Architecture and limits](ARCHITECTURE.md)
 
-The museum runs on **HTML, CSS, and JavaScript** and is hosted on **Cloudflare Pages**. I kept the display copies separate from the original scans so visitors can browse the exhibits and still open the source material at full size.
+## Run locally
 
-## Run it locally
-
-With Python 3 installed, run this from the repository folder and open [localhost:8000](http://localhost:8000).
+Use Node.js 22 or newer and npm. The full museum includes about 245 MiB of media. In Windows PowerShell you can use `npm.cmd` for `npm`.
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+git clone https://github.com/EISELXxX/school-remembers.git
+cd school-remembers
+npm ci --ignore-scripts
+npm start
 ```
 
-The museum interface is primarily in Russian and includes Kazakh-language archive materials. The photographs and documents come from the school archive, with source notes throughout the exhibits.
+Open [the museum](http://127.0.0.1:8000/) or [the starter](http://127.0.0.1:8000/starter/). Use HTTP to load the modules. Stop with Ctrl+C.
+
+### For another school
+
+[Download the standalone starter](https://github.com/EISELXxX/school-remembers/releases/download/starter-v1.0.0/school-remembers-starter.zip) · [Deployment guide](SCHOOLS.md)
+
+The fictional school garden collection runs independently of the Pavlodar archive. Set the name, color and language in [museum.json](starter/museum.json). Add events, biographies and exhibits with sources in [entries.json](starter/entries.json). Run `npm run build:starter` for a separate deployment folder. The portrait tree and the interactive wall are still specific to my school.
+
+## Maintenance and contributions
+
+I collect and organize the archive, check captions, design the tour and test the result. ChatGPT and Codex help me with development, review and regression tests. I used Grok and ElevenLabs for the reconstructions. The site runs independently of these services.
+
+For a first contribution, try the [search journey](tests/quality.spec.js) using only the keyboard and [report what happened](https://github.com/EISELXxX/school-remembers/issues/new/choose). Run `npm test`, then `npx playwright install chromium` and `npm run test:browser`. [GitHub Actions](https://github.com/EISELXxX/school-remembers/actions/workflows/checks.yml) runs checks on Windows and Linux.
+
+Next I want to work on captions, screen reader testing and an independent pilot at another school. [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Community](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+
+**[MIT](LICENSE) covers the original code and fictional starter.** The school’s photographs, documents, exhibit text, videos, AI reconstructions and screenshots are excluded. [License scope](NOTICE.md) · [Archive review](RIGHTS.md)
+
+Thank you to everyone who wrote names under photographs and kept the albums safe. Those captions still tell us who we are looking at.

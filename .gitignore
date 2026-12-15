@@ -1,0 +1,14 @@
+node_modules/
+test-results/
+playwright-report/
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+*.zip
+.DS_Store
+Thumbs.db
+/private/
+/intake/
+/dist/

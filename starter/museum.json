@@ -1,0 +1,12 @@
+{
+  "name": {
+    "en": "The courtyard archive",
+    "ru": "Архив школьного двора"
+  },
+  "accent": "#99512a",
+  "defaultLanguage": "en",
+  "label": {
+    "en": "Fictional collection",
+    "ru": "Вымышленная коллекция"
+  }
+}
