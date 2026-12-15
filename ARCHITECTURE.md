@@ -15,3 +15,8 @@
 Museum JavaScript data is trusted executable code reviewed in Git. Never paste unreviewed submissions into modules. Render text with `escapeText` or DOM text nodes. Review identifiers, paths and links separately. The [starter](SCHOOLS.md) reads JSON, validates entries and writes text via DOM APIs. Its filters are shared with the museum, so keep `starter/collection.js` available at that path.
 
 The local server serves approved paths on loopback. There is no application backend. A static museum deployment needs the root HTML, CSS and browser JS, `assets/`, `starter/collection.js` and the header rules in `_headers`. Exclude tooling, Git history and intake folders. Verify the host applies the headers and supports module MIME types. Hash routes share one HTML response. Separate searchable URLs for each story remain future work.
+
+
+## Standalone build
+
+School settings live in starter/museum.json and records in starter/entries.json. The catalog module checks translations, years, IDs and paths. [The exporter](tools/export-starter.js) writes a fresh allowlisted directory. The museum imports functions from the starter, which has no dependency on the school archive.

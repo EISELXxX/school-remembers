@@ -9,3 +9,6 @@ For a privacy, consent or removal request, contact the school administration thr
 The maintainer should acknowledge privately, confirm which copies are affected and coordinate fixes for the site, previews and repository. For an exposed credential, revoke it before cleanup. Restrict access to affected material as appropriate and review history and caches separately. Coordinate any history rewrite with the owner. A new commit alone does not remove older copies.
 
 Maintenance covers the latest default branch and the live museum. Include the address you visited because deployments can differ.
+
+
+For a starter issue, include the release tag and a fictional record. Export only cleared media. The builder cannot check consent or strip private metadata.

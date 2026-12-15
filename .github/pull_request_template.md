@@ -2,6 +2,9 @@
 
 ## Rooms and source references / Разделы и ссылки на источники
 
+- [ ] Original software under MIT, archive rights checked separately / Код под MIT, права на архив проверены отдельно
+- [ ] Standalone build checked if affected / Проверена отдельная сборка, если она затронута
+
 ## Verification and limits / Проверки и ограничения
 
 - [ ] Node and Chromium tests / Тесты Node и Chromium
