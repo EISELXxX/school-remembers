@@ -4,11 +4,18 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: museum-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   museum:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -19,5 +26,9 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - run: npm run build:starter
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium --only-shell
+      - if: runner.os == 'Windows'
+        run: npx playwright install chromium --only-shell
       - run: npm run test:browser
