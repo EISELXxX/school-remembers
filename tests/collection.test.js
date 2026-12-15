@@ -128,7 +128,10 @@ test('all directors have tree nodes, sources and labeled reconstructions where a
 });
 
 test('starter validates translations, IDs, local media and provenance', () => {
-  const c = validateCatalog(JSON.parse(read('starter/museum.json')));
+  const c = validateCatalog({
+    ...JSON.parse(read('starter/museum.json')),
+    entries: JSON.parse(read('starter/entries.json')),
+  });
   for (const e of c.entries) if (e.media) assert.ok(statSync('starter/' + e.media).size);
   const first = c.entries[0];
   for (const change of [

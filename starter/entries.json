@@ -1,0 +1,53 @@
+[
+  {
+    "id": "garden",
+    "category": "event",
+    "year": 1984,
+    "title": {
+      "en": "The first apple trees",
+      "ru": "Первые яблони"
+    },
+    "summary": {
+      "en": "Each class planted a tree in the courtyard. The sketch shows the two rows along the library windows.",
+      "ru": "Каждый класс посадил по дереву. На схеме видны два ряда у окон библиотеки."
+    },
+    "source": {
+      "en": "Fictional garden plan, sheet 1",
+      "ru": "Вымышленный план сада, лист 1"
+    }
+  },
+  {
+    "id": "gardener",
+    "category": "person",
+    "year": null,
+    "title": {
+      "en": "The school gardener",
+      "ru": "Школьный садовник"
+    },
+    "summary": {
+      "en": "The gardener taught pupils to graft apple trees. The notebook gives no name or date.",
+      "ru": "Садовник учил ребят прививать яблони. В тетради нет ни имени, ни даты."
+    },
+    "source": {
+      "en": "Fictional garden journal, page 7",
+      "ru": "Вымышленный дневник сада, с. 7"
+    }
+  },
+  {
+    "id": "show",
+    "category": "exhibit",
+    "year": 1997,
+    "title": {
+      "en": "A year in the orchard",
+      "ru": "Год в саду"
+    },
+    "summary": {
+      "en": "Four drawings of the same tree follow the seasons from the first buds to bare branches.",
+      "ru": "На четырёх рисунках одно и то же дерево в разные времена года, от первых почек до голых ветвей."
+    },
+    "source": {
+      "en": "Fictional exhibition list, items 1–4",
+      "ru": "Вымышленная опись выставки, работы 1–4"
+    }
+  }
+]

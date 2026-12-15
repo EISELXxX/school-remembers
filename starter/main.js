@@ -3,7 +3,6 @@ import { filterCollection } from './collection.js';
 
 const labels = {
   en: {
-    sample: 'Fictional collection',
     query: 'Search by word or year',
     topic: 'Section',
     all: 'All',
@@ -16,7 +15,6 @@ const labels = {
     open: 'Open source file',
   },
   ru: {
-    sample: 'Вымышленная коллекция',
     query: 'Поиск по слову или году',
     topic: 'Раздел',
     all: 'Все',
@@ -44,7 +42,7 @@ function show(catalog) {
     ui = labels[lang];
   document.documentElement.lang = lang;
   document.title = $('h1').textContent = catalog.name[lang];
-  $('#example').textContent = 'School Remembers / ' + ui.sample;
+  $('#example').textContent = catalog.label[lang];
   $('#find').textContent = ui.query;
   $('#topic').textContent = ui.topic;
   const active = category.value || 'all';
@@ -63,7 +61,7 @@ function show(catalog) {
   $('#stories').replaceChildren(
     ...results.map((e) => {
       const article = element('article', '');
-      article.id = e.id;
+      article.id = 'entry-' + e.id;
       article.append(
         element('small', (e.year ?? ui.undated) + ' / ' + ui[e.category]),
         element('h2', e.title),
@@ -80,9 +78,15 @@ function show(catalog) {
   );
 }
 async function start() {
-  const response = await fetch('./museum.json');
-  if (!response.ok) throw Error('museum.json unavailable');
-  const catalog = validateCatalog(await response.json());
+  const [settings, entries] = await Promise.all(
+    ['museum.json', 'entries.json'].map(async (file) => {
+      const response = await fetch('./' + file);
+      if (!response.ok) throw Error('Cannot load ' + file);
+      return response.json();
+    }),
+  );
+  const catalog = validateCatalog({ ...settings, entries });
+  language.value = catalog.defaultLanguage;
   catalog.entries.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity));
   document.documentElement.style.setProperty('--accent', catalog.accent);
   function refresh() {
@@ -96,5 +100,5 @@ async function start() {
 start().catch((error) => {
   console.error(error);
   $('[role=status]').textContent =
-    'Check museum.json and serve over HTTP. / Проверьте museum.json и откройте сайт через HTTP.';
+    'Check museum.json, entries.json and HTTP. / Проверьте museum.json, entries.json и запуск по HTTP.';
 });

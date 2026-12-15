@@ -1,0 +1,22 @@
+School Remembers · School starter
+English
+
+This folder runs independently of the Pavlodar collection. Serve it over HTTP.
+With Python 3 installed, open a terminal in the folder containing index.html.
+Run the command below and open http://127.0.0.1:8001/ in a browser.
+
+python -m http.server 8001 --bind 127.0.0.1
+
+Stop with Ctrl+C. Change the name, label, defaultLanguage and accent in museum.json.
+Replace the fictional entries in entries.json with material you have permission to publish.
+Keep LICENSE with the software. A school archive needs its own permissions.
+https://github.com/EISELXxX/school-remembers/blob/main/SCHOOLS.md
+
+По-русски
+
+Пример работает отдельно от музея Павлодара. Откройте терминал в папке с index.html.
+При наличии Python 3 выполните указанную выше команду и откройте http://127.0.0.1:8001/.
+Для остановки нажмите Ctrl+C. Измените название, подпись, язык и цвет в museum.json.
+Замените вымышленные записи в entries.json материалами с разрешением на публикацию.
+Сохраните LICENSE вместе с программой. Архив требует отдельных разрешений.
+https://github.com/EISELXxX/school-remembers/blob/main/SCHOOLS.ru.md
