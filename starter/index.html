@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Museum sample</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <p id="example">School Remembers / Fictional collection</p>
+      <select id="language" aria-label="Language / Язык">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+    </header>
+    <main>
+      <h1>School Remembers</h1>
+      <div id="filters" hidden>
+        <label><span id="find"></span><input type="search" /></label>
+        <label
+          ><span id="topic"></span
+          ><select id="category"></select
+        ></label>
+      </div>
+      <p role="status"></p>
+      <div id="stories"></div>
+      <noscript>Enable JavaScript / Включите JavaScript</noscript>
+    </main>
+  </body>
+</html>

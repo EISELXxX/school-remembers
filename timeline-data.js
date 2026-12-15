@@ -1,3 +1,5 @@
+import {filterCollection} from './starter/collection.js';
+export {decadeOf,groupEntries} from './starter/collection.js';
 import {pressIntakeEntries,pressIntakeUpdates} from './press-intake-stories.js';
 import {eventIntakeEntries,eventIntakeAttachments} from './event-intake-stories.js';
 import {teacherIntakeEntries,teacherIntakeUpdates} from './teacher-intake-stories.js';
@@ -40,6 +42,6 @@ export const timelineEntries=[
  entry('unnamed-portraits',null,'Подписи уточняются','Лица школьного альбома','teachers','Два портрета из школьного альбома. Имена людей на снимках неизвестны.',['album03','album04'])
 ,...batchEntries,...batch27Entries,...batch28Entries,...teacherIntakeEntries,...eventIntakeEntries,...pressIntakeEntries
 ].map(e=>({...e,...(teacherIntakeUpdates[e.id]||{})})).map(e=>({...e,photoIds:[...e.photoIds,...(eventIntakeAttachments[e.id]||[]),...(batchAttachments[e.id]||[]),...(batch27Attachments[e.id]||[]),...(e.id==='zhaksybaev'?['school-memorial']:[])].map(id=>batch28Replacements[id]||id)})).map(e=>({...e,...(pressIntakeUpdates[e.id]||{})})).sort((a,b)=>(a.year??Infinity)-(b.year??Infinity));
-export const decadeOf=e=>e.year===null?'undated':String(Math.floor(e.year/10)*10);
-export function selectEntries({category='all',decade='all',query=''}={}){const q=query.trim().toLocaleLowerCase('ru');return timelineEntries.filter(e=>(category==='all'||e.category===category)&&(decade==='all'||decadeOf(e)===decade)&&(!q||(e.title+' '+e.summary+' '+e.date).toLocaleLowerCase('ru').includes(q)));}
-export function groupEntries(entries){return [...new Set(entries.map(decadeOf))].map(decade=>({decade,entries:entries.filter(e=>decadeOf(e)===decade)}));}
+export function selectEntries(filters) {
+  return filterCollection(timelineEntries, filters);
+}
